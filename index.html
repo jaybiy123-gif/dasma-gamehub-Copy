@@ -661,7 +661,7 @@ render();
       '<div class="condition">'+escapeHtml(p.condition||"Condition not specified")+'</div>'+shopeeStats+'<div class="detail-price">'+(p.price == null ? '<span class="shopee-price">CHECK PRICE ON SHOPEE</span>' : escapeHtml(peso(p.price)))+'</div>'+
       '<div class="detail-description">'+escapeHtml(p.description||"More product details will be added soon. Please contact DASMA GAMEHUB if you need additional information.")+'</div>'+
       '<div class="detail-meta"><div><b>Platform:</b> '+escapeHtml(p.platform||p.cat||"Not specified")+'</div><div><b>Condition:</b> '+escapeHtml(p.condition||"Not specified")+'</div><div><b>Availability:</b> '+escapeHtml(stock)+'</div></div>'+
-      '<div style="margin-top:22px"><a class="btn" id="detailBuyButton" href="'+escapeHtml(p.shopeeUrl || "https://shopee.ph/dasmagamehub?entryPoint=ShopBySearch&searchKeyword=dasmagamehub")+'" target="_blank" rel="noopener noreferrer">BUY ON SHOPEE ↗</a></div></div>';
+      '<div class="detail-actions"><a class="btn" id="detailBuyButton" href="'+escapeHtml(p.shopeeUrl || "https://shopee.ph/dasmagamehub?entryPoint=ShopBySearch&searchKeyword=dasmagamehub")+'" target="_blank" rel="noopener noreferrer">BUY ON SHOPEE ↗</a>'+(p.stock_status!=="sold_out"&&p.stock_status!=="reserved"?'<button class="product-share" type="button" id="detailShareButton">↗ Share product</button>':'')+'</div></div>';
     modal.classList.add("show");
     const detailShareButton=$("detailShareButton");
     if(detailShareButton)detailShareButton.addEventListener("click",()=>shareProduct(id));
